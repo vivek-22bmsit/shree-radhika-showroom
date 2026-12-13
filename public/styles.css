@@ -1,0 +1,283 @@
+:root {
+  --emerald: #071711;
+  --emerald-2: #0d2118;
+  --gold: #d6b36a;
+  --cream: #f5f0e4;
+  --muted: #9ca69f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  background: var(--emerald);
+  color: #eef2ea;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.glass {
+  background: rgba(13, 33, 24, 0.86);
+  border: 1px solid rgba(214, 179, 106, 0.14);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(16px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #e6c879, #b89142);
+  color: #102018;
+  border: 0;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  cursor: pointer;
+}
+
+.btn-outline {
+  border: 1px solid rgba(214, 179, 106, 0.35);
+  background: transparent;
+  color: #f8f1df;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.75rem;
+  padding: 0.78rem 0.9rem;
+  color: white;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--gold);
+}
+
+select.input option {
+  background: #102218;
+}
+
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  color: #dfe6df;
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--gold);
+  color: #102018;
+  border-color: var(--gold);
+}
+
+.card {
+  border: 1px solid rgba(214, 179, 106, 0.13);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 48, 35, 0.96),
+    rgba(7, 23, 17, 0.96)
+  );
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 179, 106, 0.38);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 10, 7, 0.82);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(920px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 1.5rem;
+}
+
+.badge-in {
+  background: rgba(79, 188, 125, 0.13);
+  color: #72dda1;
+  border: 1px solid rgba(79, 188, 125, 0.25);
+}
+
+.badge-order {
+  background: rgba(221, 174, 79, 0.13);
+  color: #eacb87;
+  border: 1px solid rgba(221, 174, 79, 0.25);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(214, 179, 106, 0.12);
+  background: rgba(7, 23, 17, 0.92);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.ticker {
+  display: flex;
+  gap: 1.1rem;
+  overflow: hidden;
+}
+
+.ticker-item {
+  white-space: nowrap;
+}
+
+.ticker::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  z-index: 45;
+}
+
+.ai-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 6rem;
+  width: min(390px, calc(100vw - 2rem));
+  height: min(530px, 70vh);
+  z-index: 44;
+  display: none;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.ai-panel.open {
+  display: flex;
+}
+
+.chat-body {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 1rem;
+  margin: 0.55rem 0;
+  font-size: 0.9rem;
+}
+
+.chat-msg.bot {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.chat-msg.user {
+  background: var(--gold);
+  color: #102018;
+  margin-left: auto;
+}
+
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.stepper:before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.step {
+  position: relative;
+  text-align: center;
+  width: 16%;
+  font-size: 0.68rem;
+  color: #829087;
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin: 0 auto 0.45rem;
+  background: #173527;
+  border: 2px solid #31483c;
+}
+
+.step.done .step-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.step.done {
+  color: #e8d89f;
+}
+
+@media (max-width: 760px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .ticker {
+    padding-bottom: 0.2rem;
+  }
+
+  .modal {
+    max-height: 94vh;
+  }
+
+  .step {
+    font-size: 0.55rem;
+  }
+}

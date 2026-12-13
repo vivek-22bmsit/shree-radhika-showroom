@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shree Radhika Jewellery — SRJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body
+    class="min-h-screen flex items-center justify-center p-4"
+    style="
+      background:
+        radial-gradient(circle at 15% 10%, #173a2b 0, transparent 28%),
+        radial-gradient(circle at 85% 80%, #1a3328 0, transparent 30%), #071711;
+    "
+  >
+    <main
+      class="w-full max-w-6xl grid lg:grid-cols-2 rounded-[2rem] overflow-hidden shadow-2xl border border-yellow-100/10 min-h-[680px]"
+    >
+      <section class="relative hidden lg:block">
+        <img
+          class="w-full h-full object-cover opacity-90"
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=90"
+          alt="Luxury jewellery"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[#071711] via-transparent to-transparent"
+        ></div>
+        <div class="absolute bottom-10 left-10 max-w-md">
+          <p class="text-[#d6b36a] uppercase tracking-[.35em] text-xs">
+            Since 1998
+          </p>
+          <h1 class="serif text-5xl mt-3 leading-tight">
+            Crafted for your<br /><i class="text-[#e0c47f]">forever moments.</i>
+          </h1>
+        </div>
+      </section>
+      <section class="bg-[#0a1912]/95 p-7 sm:p-12 flex flex-col justify-center">
+        <div class="mb-9">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full border border-[#d6b36a] flex items-center justify-center text-[#d6b36a] text-[10px] font-bold tracking-tight"
+            >
+              SRJ
+            </div>
+            <span class="serif text-2xl" id="authShopName"
+              >Shree Radhika Jewellery</span
+            >
+          </div>
+        </div>
+        <div class="flex gap-2 mb-7">
+          <button id="loginTab" class="pill active">Sign in</button
+          ><button id="registerTab" class="pill">Create account</button>
+        </div>
+        <h2 id="authTitle" class="serif text-4xl mb-2">Welcome back</h2>
+        <p id="authSubtitle" class="text-[#9ca69f] mb-7">
+          Enter your details to enter the showroom.
+        </p>
+        <form id="authForm" class="space-y-4">
+          <div id="nameField" class="hidden">
+            <label class="text-xs text-[#bfc7bf]">Full name</label
+            ><input
+              class="input mt-1"
+              name="customer_name"
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label class="text-xs text-[#bfc7bf]">Email address</label
+            ><input
+              class="input mt-1"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div id="phoneField" class="hidden">
+            <label class="text-xs text-[#bfc7bf]">Phone number</label
+            ><input
+              class="input mt-1"
+              name="phone"
+              placeholder="+91 98765 43210"
+            />
+          </div>
+          <div>
+            <label class="text-xs text-[#bfc7bf]">Password</label
+            ><input
+              class="input mt-1"
+              name="password"
+              type="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <p id="authError" class="text-red-300 text-sm"></p>
+          <button class="btn-gold w-full !py-3 mt-2" id="authSubmit">
+            Enter showroom
+          </button>
+        </form>
+        <p class="text-center text-[#718078] text-xs mt-8">
+          Secure private viewing · BIS Hallmark certified
+        </p>
+      </section>
+    </main>
+    <script src="/js/security-utils.js"></script>
+    <script src="/auth.js"></script>
+  </body>
+</html>

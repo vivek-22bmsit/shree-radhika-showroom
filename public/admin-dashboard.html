@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shree Radhika Jewellery — Admin Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <aside
+      class="fixed left-0 top-0 bottom-0 w-64 glass border-y-0 border-l-0 p-5 hidden lg:flex flex-col z-30"
+    >
+      <div class="flex items-center gap-3 mb-8">
+        <div
+          class="w-10 h-10 rounded-full border border-[#d6b36a] flex items-center justify-center text-[#d6b36a] text-[10px] font-bold tracking-tight"
+        >
+          SRJ
+        </div>
+        <div>
+          <p id="adminShopName" class="serif">Shree Radhika Jewellery</p>
+          <p class="text-[9px] tracking-widest text-[#d6b36a]">
+            COMMAND CENTER
+          </p>
+        </div>
+      </div>
+      <nav id="adminNav" class="space-y-2">
+        <button class="pill active w-full text-left" data-admin="overview">
+          Overview</button
+        ><button class="pill w-full text-left" data-admin="slots">
+          Design slots</button
+        ><button class="pill w-full text-left" data-admin="bookings">
+          Workshop orders</button
+        ><button class="pill w-full text-left" data-admin="customers">
+          Customer CRM</button
+        ><button class="pill w-full text-left" data-admin="broadcast">
+          Email broadcast</button
+        ><button class="pill w-full text-left" data-admin="settings">
+          Rates & profile
+        </button>
+      </nav>
+      <button id="adminLogout" class="mt-auto btn-outline">Sign out</button>
+    </aside>
+    <header class="lg:ml-64 topbar px-5 py-4 flex items-center overflow-hidden">
+      <div>
+        <p class="text-xs text-[#d6b36a]">ADMIN CONTROL</p>
+        <h1 id="pageTitle" class="serif text-2xl">Overview</h1>
+      </div>
+      <p
+        id="adminTicker"
+        class="ml-auto text-[15px] gold whitespace-nowrap overflow-hidden text-ellipsis hidden md:block"
+      ></p>
+      <a
+        href="/qr-standee.html"
+        class="btn-outline ml-4 !py-2 text-xs whitespace-nowrap"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Print Showroom QR Standee</a
+      >
+    </header>
+    <main class="lg:ml-64 p-5 sm:p-8" id="adminMain"></main>
+    <div id="adminModal" class="modal-backdrop"></div>
+    <script src="/js/security-utils.js"></script>
+    <script src="/admin-app.js"></script>
+  </body>
+</html>

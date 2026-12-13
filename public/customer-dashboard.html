@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shree Radhika Jewellery — Showroom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="max-w-[1500px] mx-auto px-4 py-3">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 mr-auto">
+            <div
+              class="w-9 h-9 rounded-full border border-[#d6b36a] flex items-center justify-center text-[#d6b36a] text-[9px] font-bold tracking-tight"
+            >
+              SRJ
+            </div>
+            <div>
+              <p id="shopName" class="serif text-lg leading-none">
+                Shree Radhika Jewellery
+              </p>
+              <p class="text-[9px] tracking-[.25em] text-[#d6b36a]">
+                FINE JEWELS
+              </p>
+            </div>
+          </div>
+          <div id="ticker" class="ticker text-xs"></div>
+          <button id="exchangeBtn" class="btn-outline !py-2 hidden sm:block">
+            Old gold
+          </button>
+          <button
+            id="profileBtn"
+            class="w-9 h-9 rounded-full bg-[#d6b36a] text-[#102018] font-bold"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <nav class="max-w-[1500px] mx-auto px-4 pt-5 flex gap-2 overflow-auto">
+      <button class="pill active nav-tab" data-tab="showroom">
+        Virtual Showroom</button
+      ><button class="pill nav-tab" data-tab="bookings">My Bookings</button
+      ><button class="pill nav-tab" data-tab="wishlist">My Wishlist</button>
+    </nav>
+    <main class="max-w-[1500px] mx-auto px-4 py-6">
+      <section id="showroomView">
+        <div class="flex flex-col lg:flex-row gap-4 mb-5">
+          <div class="flex-1">
+            <p class="text-[#d6b36a] text-xs tracking-[.25em]">
+              PRIVATE COLLECTION
+            </p>
+            <h1 class="serif text-3xl sm:text-4xl mt-1">
+              Discover your signature piece
+            </h1>
+          </div>
+          <div class="grid grid-cols-2 sm:flex gap-2">
+            <input
+              id="maxBudget"
+              class="input !w-36"
+              type="number"
+              placeholder="Max budget ₹"
+            />
+            <input
+              id="minWeight"
+              class="input !w-28"
+              type="number"
+              placeholder="Min g"
+            /><input
+              id="maxWeight"
+              class="input !w-28"
+              type="number"
+              placeholder="Max g"
+            />
+            <select id="purityFilter" class="input !w-28">
+              <option value="">Purity</option>
+              <option>18K</option>
+              <option>22K</option>
+              <option>24K</option>
+              <option>SILVER</option>
+            </select>
+          </div>
+        </div>
+        <div id="groupTabs" class="flex gap-2 overflow-auto pb-4"></div>
+        <div class="flex justify-between items-center mb-4">
+          <p id="productCount" class="text-sm text-[#97a49d]"></p>
+          <select id="availabilityFilter" class="input !w-44">
+            <option value="">All availability</option>
+            <option value="IN_STOCK">In Stock</option>
+            <option value="MADE_TO_ORDER">Made to Order</option>
+          </select>
+        </div>
+        <div
+          id="productGrid"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        ></div>
+      </section>
+      <section id="bookingsView" class="hidden"></section>
+      <section id="wishlistView" class="hidden">
+        <h2 class="serif text-3xl mb-5">Saved designs</h2>
+        <div
+          id="wishlistGrid"
+          class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        ></div>
+      </section>
+    </main>
+    <button id="aiFab" class="ai-fab btn-gold text-xl shadow-xl">✦</button>
+    <aside id="aiPanel" class="ai-panel glass flex-col">
+      <div class="p-4 border-b border-white/10 flex items-center">
+        <div>
+          <p class="serif text-lg">SRJ AI-assistant</p>
+          <p class="text-[10px] text-green-300">● LIVE ASSISTANT</p>
+        </div>
+        <button id="closeAi" class="ml-auto text-xl">×</button>
+      </div>
+      <div id="chatBody" class="chat-body">
+        <div class="chat-msg bot">
+          Hello! Looking for a piece, a budget, or a special occasion? Ask me
+          anything.
+        </div>
+      </div>
+      <form id="chatForm" class="p-3 border-t border-white/10 flex gap-2">
+        <input
+          id="chatInput"
+          class="input"
+          placeholder="Show me 22K jhumkas..."
+        /><button class="btn-gold !px-4">→</button>
+      </form>
+    </aside>
+    <div id="productModal" class="modal-backdrop"></div>
+    <div id="exchangeModal" class="modal-backdrop"></div>
+    <div id="bookingModal" class="modal-backdrop"></div>
+    <script src="/js/security-utils.js"></script>
+    <script src="/customer-app.js"></script>
+    <script src="/js/chatbot.js"></script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102018" />
+    <title>Shree Radhika Jewellery — Showroom QR Standee</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --green: #102018;
+        --gold: #b68b3c;
+        --ink: #1d2b22;
+        --muted: #647168;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 28px;
+        display: grid;
+        place-items: center;
+        background: #e8e5de;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .actions {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        display: flex;
+        gap: 10px;
+        font-family: Arial, sans-serif;
+      }
+
+      .actions button,
+      .actions a {
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 17px;
+        background: var(--green);
+        color: white;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .actions a {
+        background: white;
+        color: var(--green);
+      }
+
+      .standee {
+        width: 148mm;
+        min-height: 210mm;
+        padding: 15mm 13mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          #fff 0%,
+          #fbfaf6 64%,
+          #f5f0e5 100%
+        );
+        border: 1px solid #d5c7a6;
+        box-shadow: 0 20px 70px #28352c2b;
+      }
+
+      .monogram {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        color: var(--gold);
+        font:
+          700 14px Arial,
+          sans-serif;
+        letter-spacing: 1px;
+      }
+
+      .eyebrow {
+        margin: 15px 0 5px;
+        color: var(--gold);
+        font:
+          700 10px Arial,
+          sans-serif;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 100%;
+        margin: 0;
+        color: var(--green);
+        font-size: 30px;
+        font-weight: 400;
+      }
+
+      .rule {
+        width: 54px;
+        height: 1px;
+        margin: 17px 0;
+        background: var(--gold);
+      }
+
+      .intro {
+        max-width: 102mm;
+        margin: 0;
+        color: var(--muted);
+        font:
+          14px/1.6 Arial,
+          sans-serif;
+      }
+
+      .qr-frame {
+        margin: 17px 0 13px;
+        padding: 8px;
+        border: 1px solid #d4c397;
+        background: white;
+      }
+
+      #showroomQr {
+        width: 70mm;
+        height: 70mm;
+        display: block;
+        image-rendering: pixelated;
+      }
+
+      .qr-caption {
+        margin: 0;
+        color: var(--muted);
+        font:
+          10px Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+
+      .trust {
+        margin-top: 16px;
+        padding: 9px 15px;
+        border: 1px solid var(--gold);
+        color: var(--green);
+        font:
+          700 11px Arial,
+          sans-serif;
+        letter-spacing: 1.5px;
+      }
+
+      .message {
+        max-width: 105mm;
+        margin: 15px 0 0;
+        color: var(--green);
+        font-size: 18px;
+        line-height: 1.45;
+      }
+
+      .loading {
+        margin: 10px 0 0;
+        color: #856321;
+        font:
+          12px Arial,
+          sans-serif;
+      }
+
+      @page {
+        size: A5 portrait;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          width: 148mm;
+          height: 210mm;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          background: white;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .actions,
+        .loading {
+          display: none !important;
+        }
+
+        .standee {
+          width: 148mm;
+          height: 210mm;
+          min-height: 210mm;
+          margin: 0;
+          border: 0;
+          box-shadow: none;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="actions">
+      <a href="/admin-dashboard.html">Back to Admin</a>
+      <button id="printStandee" type="button">Print Standee</button>
+    </div>
+    <main class="standee">
+      <div class="monogram" aria-label="SRJ monogram">SRJ</div>
+      <p class="eyebrow">Shree Radhika Jewellery</p>
+      <h1 id="showroomName">Shree Radhika Jewellery</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="intro">
+        Discover thoughtfully crafted jewellery and today’s showroom collection.
+      </p>
+      <div class="qr-frame">
+        <img
+          id="showroomQr"
+          alt="QR code to open the live jewellery showroom"
+        />
+      </div>
+      <p id="qrCaption" class="qr-caption"></p>
+      <div class="trust">BIS 916 HALLMARK</div>
+      <p class="message">
+        Scan to View Live Gold Rates, Full 35-Category Digital Catalog &amp;
+        Book Custom Designs
+      </p>
+      <p id="status" class="loading" role="status">
+        Preparing your showroom QR code…
+      </p>
+    </main>
+    <script>
+      const showroomName = document.getElementById("showroomName");
+      const qrImage = document.getElementById("showroomQr");
+      const status = document.getElementById("status");
+
+      async function prepareStandee() {
+        try {
+          const [infoResponse, qrResponse] = await Promise.all([
+            fetch("/api/settings/live-info"),
+            fetch(
+              `/api/qr-code?url=${encodeURIComponent(window.location.origin)}`,
+            ),
+          ]);
+          const [info, qr] = await Promise.all([
+            infoResponse.json(),
+            qrResponse.json(),
+          ]);
+          if (!infoResponse.ok)
+            throw new Error(info.error || "Showroom details unavailable.");
+          if (!qrResponse.ok)
+            throw new Error(qr.error || "QR code unavailable.");
+
+          showroomName.textContent = info.shop_name;
+          qrImage.src = qr.dataUrl;
+          document.getElementById("qrCaption").textContent =
+            window.location.origin;
+          status.textContent =
+            "Your high-resolution QR code is ready to print.";
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
+
+      document.getElementById("printStandee").addEventListener("click", () => {
+        window.print();
+      });
+
+      prepareStandee();
+    </script>
+  </body>
+</html>
