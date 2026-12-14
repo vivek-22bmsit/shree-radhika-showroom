@@ -18,6 +18,10 @@ const api = (p, o = {}) =>
   });
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
+const adminSidebar = $("#adminSidebar"),
+  adminMenuToggle = $("#adminMenuToggle"),
+  adminNavBackdrop = $("#adminNavBackdrop"),
+  adminNavMedia = window.matchMedia("(max-width: 1023px)");
 const h = window.escapeHTML;
 const safeImage = (value, fallback) =>
   h(window.safeImageUrl(value) || fallback);
@@ -28,6 +32,42 @@ const fmt = (n) =>
     maximumFractionDigits: 0,
   }).format(n || 0);
 let settingsData;
+
+function setAdminNavOpen(open, restoreFocus = false) {
+  const isOpen = adminNavMedia.matches && open;
+  adminSidebar.classList.toggle("open", isOpen);
+  adminNavBackdrop.classList.toggle("open", isOpen);
+  adminMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  adminMenuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close admin navigation" : "Open admin navigation",
+  );
+  adminMenuToggle.textContent = isOpen ? "Close" : "Menu";
+  adminSidebar.setAttribute(
+    "aria-hidden",
+    String(!isOpen && adminNavMedia.matches),
+  );
+  adminSidebar.toggleAttribute("inert", !isOpen && adminNavMedia.matches);
+  adminNavBackdrop.setAttribute("aria-hidden", String(!isOpen));
+  adminNavBackdrop.tabIndex = isOpen ? 0 : -1;
+  document.body.classList.toggle("admin-nav-open", isOpen);
+
+  if (isOpen) $$("[data-admin]")[0]?.focus();
+  else if (restoreFocus && adminNavMedia.matches) adminMenuToggle.focus();
+}
+
+adminMenuToggle.addEventListener("click", () => {
+  setAdminNavOpen(!adminSidebar.classList.contains("open"));
+});
+adminNavBackdrop.addEventListener("click", () => setAdminNavOpen(false, true));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && adminSidebar.classList.contains("open")) {
+    setAdminNavOpen(false, true);
+  }
+});
+adminNavMedia.addEventListener("change", () => setAdminNavOpen(false));
+setAdminNavOpen(false);
+
 async function init() {
   settingsData = await api("/api/settings");
   $("#adminShopName").textContent = settingsData.shop.shop_name;
@@ -36,8 +76,12 @@ async function init() {
     `24K ₹${r.rate_24k_per_10g.toLocaleString("en-IN")} · 22K ₹${r.rate_22k_per_10g.toLocaleString("en-IN")} · Updated ${new Date(r.updated_at).toLocaleString("en-IN")}`;
   showSection("overview");
 }
-$$("[data-admin]").forEach(
-  (b) => (b.onclick = () => showSection(b.dataset.admin)),
+$$("[data-admin]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const section = b.dataset.admin;
+    setAdminNavOpen(false);
+    showSection(section);
+  }),
 );
 async function showSection(name) {
   $$(".pill[data-admin]").forEach((b) =>
@@ -288,8 +332,9 @@ async function settings() {
     }
   };
 }
-$("#adminLogout").onclick = () => {
-  localStorage.clear();
-  location.href = "/index.html";
-};
+$("#adminLogout").addEventListener("click", () => {
+  localStorage.removeItem("aurelia_token");
+  localStorage.removeItem("aurelia_user");
+  location.replace("/index.html");
+});
 init().catch((e) => alert(e.message));

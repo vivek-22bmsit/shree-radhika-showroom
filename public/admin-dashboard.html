@@ -9,8 +9,17 @@
   </head>
 
   <body>
+    <button
+      id="adminNavBackdrop"
+      class="admin-nav-backdrop"
+      type="button"
+      aria-label="Close admin navigation"
+      aria-hidden="true"
+      tabindex="-1"
+    ></button>
     <aside
-      class="fixed left-0 top-0 bottom-0 w-64 glass border-y-0 border-l-0 p-5 hidden lg:flex flex-col z-30"
+      id="adminSidebar"
+      class="admin-sidebar fixed left-0 top-0 bottom-0 w-64 glass border-y-0 border-l-0 p-5 flex flex-col overflow-y-auto z-50"
     >
       <div class="flex items-center gap-3 mb-8">
         <div
@@ -25,7 +34,7 @@
           </p>
         </div>
       </div>
-      <nav id="adminNav" class="space-y-2">
+      <nav id="adminNav" class="space-y-2" aria-label="Admin sections">
         <button class="pill active w-full text-left" data-admin="overview">
           Overview</button
         ><button class="pill w-full text-left" data-admin="slots">
@@ -40,9 +49,23 @@
           Rates & profile
         </button>
       </nav>
-      <button id="adminLogout" class="mt-auto btn-outline">Sign out</button>
+      <button id="adminLogout" class="mt-auto btn-outline" type="button">
+        Sign out
+      </button>
     </aside>
-    <header class="lg:ml-64 topbar px-5 py-4 flex items-center overflow-hidden">
+    <header
+      class="lg:ml-64 topbar px-3 py-4 flex items-center overflow-hidden sm:px-5"
+    >
+      <button
+        id="adminMenuToggle"
+        class="admin-menu-toggle btn-outline mr-2 !px-3 !py-2 text-sm sm:mr-3"
+        type="button"
+        aria-controls="adminSidebar"
+        aria-expanded="false"
+        aria-label="Open admin navigation"
+      >
+        Menu
+      </button>
       <div>
         <p class="text-xs text-[#d6b36a]">ADMIN CONTROL</p>
         <h1 id="pageTitle" class="serif text-2xl">Overview</h1>
@@ -53,10 +76,11 @@
       ></p>
       <a
         href="/qr-standee.html"
-        class="btn-outline ml-4 !py-2 text-xs whitespace-nowrap"
+        class="btn-outline ml-2 !py-2 text-xs whitespace-nowrap sm:ml-4"
         target="_blank"
         rel="noopener noreferrer"
-        >Print Showroom QR Standee</a
+        ><span class="hidden sm:inline">Print Showroom QR Standee</span
+        ><span class="sm:hidden">QR Standee</span></a
       >
     </header>
     <main class="lg:ml-64 p-5 sm:p-8" id="adminMain"></main>
