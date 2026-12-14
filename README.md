@@ -118,6 +118,7 @@ Set the following in Render's environment settings. Do not commit `.env`.
 | `CLOUDINARY_CLOUD_NAME`                                         | Cloudinary cloud name.                                        |
 | `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`                   | Cloudinary upload credentials.                                |
 | `GEMINI_API_KEY`                                                | Optional Gemini assistant key.                                |
+| `GEMINI_MODEL`                                                  | Optional model override; defaults to `gemini-3.5-flash-lite`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Optional                                                      |
 | email provider settings.                                        |
 | `GOLD_API_KEY`                                                  | Optional GoldAPI market reference key.                        |

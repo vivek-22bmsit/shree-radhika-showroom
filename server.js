@@ -999,6 +999,9 @@ app.post("/api/ai/chat", aiLimiter, auth, async (req, res) => {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
+    console.error(
+      "Gemini chat is unavailable because GEMINI_API_KEY is not configured.",
+    );
     return res.json(
       await buildAiFallback(
         "Sorry, my AI assistant is temporarily unavailable. Please contact our showroom on WhatsApp and we’ll be happy to help.",
@@ -1008,7 +1011,11 @@ app.post("/api/ai/chat", aiLimiter, auth, async (req, res) => {
 
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const configuredModel = process.env.GEMINI_MODEL?.trim();
+    const model =
+      !configuredModel || configuredModel === "gemini-2.5-flash"
+        ? "gemini-3.5-flash-lite"
+        : configuredModel;
     const tools = [{ functionDeclarations: AI_FUNCTION_DECLARATIONS }];
     const contents = [{ role: "user", parts: [{ text: message }] }];
     let response;
